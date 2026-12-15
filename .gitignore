@@ -1,0 +1,25 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Local-only material (archived analyses, notes) — never pushed
+Analysis/_internal/
+Preprocessing/_internal/
+
+# R graphics device fallback
+Rplots.pdf
+
+# Local context material (manuscript drafts etc.) — never pushed
+context/
+
+# Python preprocessing: caches and local outputs (raw data lives outside the repo)
+__pycache__/
+*.pyc
+Preprocessing/Data/
+Preprocessing/Figures/
+Preprocessing/Logs/
+Preprocessing/*.log
+
+# brms model fits for Figure 2 (large; refit from the data when missing)
+Analysis/Data/brms/

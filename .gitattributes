@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Always LF, so the MD5 checksums in the R result-cache keys are the same
+# on every OS (see cache_key() in Analysis/Scripts/helpers.R)
+*.csv text eol=lf
