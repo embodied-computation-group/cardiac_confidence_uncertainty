@@ -1,6 +1,6 @@
 # Cardiac-confidence coupling is modulated by sensory but not higher-order uncertainty
 
-Code for the MetaCardio VMP2 study (Hoogervorst, Everaerts, Bavato, Tyrer, Allen; Embodied Computation Group, Aarhus University).
+Code for the MetaCardio VMP2 study (Hoogervorst, Banellis, Everaerts, Bavato, Tyrer, Allen; Embodied Computation Group, Aarhus University).
 
 Scripts, data files and caches are prefixed `MetaCardio_`, after the study's
 internal project name.
