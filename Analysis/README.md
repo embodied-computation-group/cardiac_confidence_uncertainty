@@ -16,7 +16,7 @@ The pipeline prints every value needed for reporting. It saves the reporting blo
 
 `run_steps` is in dependency order, not name order: a step another step reads from disk comes first (`04a` before `04`, and `08` before `06`, which needs the window SDs that `08` writes).
 
-Steps 06 to 10 cover the Psychophysiology reporting requirements (sample-size justification, effect sizes with intervals, measure reliability, confidence-ceiling check) and write one CSV each to `Results/`.
+Steps 08 and 06 support the sample-size sensitivity analysis reported in the paper: 08 writes the window means and standard deviations, and 06 turns them into the smallest detectable effects. Each writes one CSV to `Results/`.
 
 ## Prerequisites
 
@@ -44,9 +44,6 @@ Analysis/
 │   ├── 05b_supp_volatility_cuevalidity.R  # Supplementary figure: rating-locked HR by volatility and cue validity
 │   ├── 08_effectsizes.R             # Effect sizes and 95% CIs for every reported test; writes Results/MetaCardio_effectsizes.csv
 │   ├── 06_sensitivity_power.R       # Sensitivity analysis (smallest detectable effects); writes Results/MetaCardio_sensitivity.csv
-│   ├── 07_reliability.R             # Odd/even split-half reliability of the individual-difference measures; writes Results/MetaCardio_reliability.csv
-│   ├── 09_ceiling_check.R           # Whether the HR x precision cluster survives dropping ceiling confidence ratings; writes Results/MetaCardio_ceiling_check.csv
-│   ├── 10_hrv_companion.R           # RMSSD vs mean heart rate, and the M-ratio regression with mean HR as a covariate; writes Results/MetaCardio_hrv_companion.csv
 │   └── check_brms_convergence.R     # Figure 2 convergence diagnostics per parameter class; run manually
 ├── Data/                            # NOT in this repository — unpack the Zenodo deposit here
 ├── Figures/                         # PNG outputs, 300 dpi (created by the pipeline)
@@ -70,11 +67,9 @@ For a quick smoke test of a permutation script, set `options(metacardio.n_perm =
 | `02_hr_timeseries.R` | `MetaCardio_perm_hr_timeseries.RData` | 2 × 1000 sign-flip permutations | rating-start CSV, n_perm, both t thresholds, N participants, precision-subset rows, precision model formula, seed |
 | `03_coupling_permutation.R` | `MetaCardio_perm_coupling.RData` | 5 × 1000 sign-flip permutations, with each null distribution | both CSVs, n_perm, seed, per panel: t threshold, subset rows, formula, term |
 | `03_coupling_permutation.R` | `MetaCardio_perm_coupling_within_stim.RData` | 1000 sign-flip permutations for the supplementary within-stimulus test | rating-start CSV, n_perm, seed, t threshold, rows, formula |
-| `09_ceiling_check.R` | `MetaCardio_perm_coupling_ceiling.RData` | 1000 sign-flip permutations of the Panel C test on trials rated below 95 | rating-start CSV, n_perm, seed, sides, ceiling cut, t threshold, rows, formula, term |
 | `03_coupling_permutation.R` | `MetaCardio_logistic_accuracy.RData` | Panel A refit as a logistic mixed model per timebin (robustness check, no permutations) | face-onset CSV, formula, rows |
 | `helpers.R` (`load_coupling_betas()`, used by 04a and 04) | `MetaCardio_coupling_betas_cache.RData` | per-participant coupling betas | rating-start CSV, coupling window, formulas |
 | `04a_mratio.R` | `MetaCardio_mratio_fits.RData` | HMeta-d group fit, one regression fit per covariate, MLE fits | trial-level, subject-level and rating-start CSVs, number of bins and bin edges, MCMC settings, covariates, checksums of the two JAGS model files |
-| `10_hrv_companion.R` | `MetaCardio_mratio_hrv_fits.RData` | HMeta-d regressions of log(M-ratio) on mean heart rate, alone and alongside ln(resting RMSSD) | trial-level, subject-level and physio CSVs, number of bins and bin edges, MCMC settings, covariate sets, checksums of the two JAGS model files |
 | `05_supplementary.R` | `MetaCardio_perm_emotion_hr.RData` | 1000 sign-flip permutations (emotion × HR) | face-onset CSV, n_perm, t threshold, rows, model formula, emotion/precision factor levels, seed |
 | `05b_supp_volatility_cuevalidity.R` | `MetaCardio_perm_hr_vol_cue_<subset>.RData` | 1000 sign-flip permutations for the volatility and cue-validity timecourses | rating-start CSV, n_perm, low-precision flag, t thresholds, rows, formula, seed |
 

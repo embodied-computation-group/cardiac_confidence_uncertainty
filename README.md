@@ -72,10 +72,7 @@ Steps can be switched off in `run_steps` at the top of the file, and every scrip
 | `05_supplementary.R` | Supplementary emotion × HR figure and table |
 | `05b_supp_volatility_cuevalidity.R` | Supplementary figure: rating-locked HR by volatility and cue validity |
 | `06_sensitivity_power.R` | Sensitivity analysis (sample-size justification) |
-| `07_reliability.R` | Split-half reliability of the individual-difference measures |
-| `08_effectsizes.R` | Effect sizes with intervals for every reported test |
-| `09_ceiling_check.R` | Confidence-ceiling check on the HR × precision cluster |
-| `10_hrv_companion.R` | Resting RMSSD vs mean HR; M-ratio regression with HR |
+| `08_effectsizes.R` | Effect sizes and window statistics; `06` reads its output |
 
 `check_brms_convergence.R` reports the Figure 2 convergence diagnostics per
 parameter class; it is run by hand rather than by the pipeline. Figure 1 (task

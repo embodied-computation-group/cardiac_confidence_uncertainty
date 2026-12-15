@@ -61,8 +61,7 @@ N_PERM <- getOption("metacardio.n_perm", 1000)
 ###########################################################################
 
 # scale_glmdata() and scale_glmdata_interactions() are in helpers.R, so
-# that 09 (the confidence-ceiling check) builds its subsets with exactly
-# the same code as the panels here.
+# that the subsetting is defined in one place.
 
 glmdata_rs   <- scale_glmdata(glmdata_ratingstart)
 glmdata_fo   <- scale_glmdata(glmdata_faceon)

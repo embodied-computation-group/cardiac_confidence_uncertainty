@@ -797,9 +797,8 @@ cache_save <- function(path, key, ...) {
 
 # Coupling model subsets --------------------------------------------------
 # HR and confidence z-scored within participant, for the trial-level
-# coupling models. Moved here from 03_coupling_permutation.R so that the
-# confidence-ceiling check (09) builds its subsets with exactly the same
-# code as Figure 4's panels.
+# coupling models. Kept here, rather than in 03_coupling_permutation.R, so
+# that the subsetting is defined in one place.
 #   scale_glmdata():              precision with LOW as the reference
 #   scale_glmdata_interactions(): precision with HIGH as the reference, and
 #                                 cue validity / volatility as labelled

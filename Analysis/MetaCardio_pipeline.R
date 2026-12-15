@@ -28,11 +28,8 @@ run_steps <- c(
   "04_individual_differences"  = TRUE,   # Figure 5
   "05_supplementary"           = TRUE,   # Supplementary figure (emotion x HR) and table
   "05b_supp_volatility_cuevalidity" = TRUE, # Supp. figure: rating-locked HR by volatility / cue validity
-  "08_effectsizes"             = TRUE,   # Effect sizes and CIs for every test
-  "06_sensitivity_power"       = TRUE,   # Sensitivity analysis (sample-size justification)
-  "07_reliability"             = TRUE,   # Split-half reliability of the ID measures
-  "09_ceiling_check"           = TRUE,   # Confidence-ceiling check on HR x precision
-  "10_hrv_companion"           = TRUE    # RMSSD vs mean HR; M-ratio regression with HR
+  "08_effectsizes"             = TRUE,   # Window means and SDs that 06 needs
+  "06_sensitivity_power"       = TRUE    # Sensitivity analysis (sample-size justification)
 )
 
 save_log          <- TRUE   # write full console output to Results/
